@@ -1,0 +1,6 @@
+[
+  { "name": "1-vale.jpg", "query": "?shot=vale" },
+  { "name": "2-coast.jpg", "query": "?shot=coast" },
+  { "name": "3-wilds.jpg", "query": "?shot=wilds" },
+  { "name": "4-map.jpg", "query": "?shot=map" }
+]
