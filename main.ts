@@ -20,6 +20,14 @@ import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
+// Emberfall Wilds entrypoint note: the vale, coast and high wilds all ship inside game/index.html,
+// so this packager only needs to confirm that single page exists before handing the build over.
+const emberfallPage = join(here, 'game', 'index.html');
+if (!existsSync(emberfallPage)) {
+  console.error('Emberfall Wilds: game/index.html is missing, nothing to package.');
+  process.exit(1);
+}
+console.log('Emberfall Wilds: packaging the open-world build for the judges.');
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
